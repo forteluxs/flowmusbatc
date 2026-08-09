@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "FlowMusic Batch Song Generator Pro",
+  "version": "1.0.21",
+  "description": "Automate batch song generation from .txt album files on FlowMusic.app with resilient UI-drift protection.",
+  "permissions": ["storage", "activeTab", "downloads"],
+  "host_permissions": [
+    "http://127.0.0.1:43123/*",
+    "https://flowmusic.app/*",
+    "https://*.flowmusic.app/*",
+    "https://storage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "dist/extension/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://flowmusic.app/*",
+        "https://*.flowmusic.app/*"
+      ],
+      "css": ["src/extension/panel.css"],
+      "js": ["dist/extension/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "FlowMusic Batch Generator",
+    "default_popup": "src/extension/popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["dist/extension/probe.js"],
+      "matches": ["https://flowmusic.app/*", "https://*.flowmusic.app/*"]
+    }
+  ]
+}

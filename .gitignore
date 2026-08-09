@@ -1,0 +1,7 @@
+node_modules/
+.browser_session/
+output/
+scripts/inspect_dom.mjs
+scripts/flowmusic_page.html
+*.log
+.DS_Store

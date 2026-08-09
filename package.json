@@ -1,0 +1,27 @@
+{
+  "name": "flowmusic-batch-generator",
+  "version": "1.0.21",
+  "description": "Production-grade batch song generator for FlowMusic.app with resilient DIP architecture and UI drift protection",
+  "main": "dist/cli/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node scripts/postbuild.mjs",
+    "test": "node --test dist/tests/*.test.js",
+    "parse:cli": "node dist/cli/index.js",
+    "generate:cli": "node dist/cli/index.js --run"
+  },
+  "keywords": [
+    "flowmusic",
+    "ai-music",
+    "batch-generator",
+    "automation",
+    "chrome-extension"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "playwright": "^1.62.0",
+    "typescript": "^5.3.3"
+  }
+}
